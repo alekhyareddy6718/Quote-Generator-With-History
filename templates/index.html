@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | AuraQuote - Random Quote Generator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75 py-5">
+    <div class="col-12 col-md-10 col-lg-8">
+        
+        <!-- Welcome Headings with custom animation delays -->
+        <div class="text-center mb-5 animate-slide-down">
+            <h1 class="display-4 fw-extrabold text-gradient-indigo mb-2">Inspiration at a Click</h1>
+            <p class="text-muted fs-5">Generate, save, and export gorgeous quotes on-demand. Fuel your intellect daily.</p>
+        </div>
+
+        <!-- Main Quote Display Card -->
+        <div class="card quote-display-card shadow-lg border-0 mb-4 position-relative overflow-hidden" id="quoteMainCard">
+            <!-- Glassmorphic Overlay Spinner -->
+            <div class="card-loader-overlay d-none d-flex align-items-center justify-content-center position-absolute top-0 start-0 w-100 h-100" id="quoteLoader">
+                <div class="text-center">
+                    <div class="spinner-grow text-primary spinner-grow-custom mb-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-primary font-weight-bold animate-pulse">Fetching wisdom...</p>
+                </div>
+            </div>
+
+            <!-- Quote Card Decorative Elements -->
+            <div class="quote-card-decor-top">
+                <i class="bi bi-quote"></i>
+            </div>
+            
+            <div class="card-body p-5 d-flex flex-column justify-content-between min-h-350">
+                <!-- Source Badge -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="badge badge-indigo shadow-sm d-flex align-items-center gap-1 py-2 px-3" id="quoteSourceBadge">
+                        <i class="bi bi-lightning-charge-fill"></i> Ready
+                    </span>
+                    <span class="badge text-secondary d-flex align-items-center gap-1" id="quoteDateBadge">
+                        <i class="bi bi-calendar3"></i> Just Now
+                    </span>
+                </div>
+
+                <!-- Quote Text Area -->
+                <div class="quote-text-container text-center my-4">
+                    <blockquote class="blockquote quote-blockquote mb-0">
+                        <p class="quote-text-content" id="quoteText">
+                            "Click the button below to generate your first random quote. Every quote generated is automatically archived in your SQLite history."
+                        </p>
+                    </blockquote>
+                    <cite class="quote-author-name blockquote-footer mt-3 d-block" id="quoteAuthor">
+                        AuraQuote Engine
+                    </cite>
+                </div>
+
+                <!-- Action Button Footers -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between border-top pt-4 mt-3 gap-3">
+                    <div class="d-flex gap-2">
+                        <!-- Copy Quote Button -->
+                        <button class="btn btn-action-card d-flex align-items-center justify-content-center" id="copyQuoteBtn" title="Copy to clipboard" disabled>
+                            <i class="bi bi-clipboard me-2"></i> Copy
+                        </button>
+                        
+                        <!-- Share on Twitter Button -->
+                        <a href="#" target="_blank" class="btn btn-action-card d-flex align-items-center justify-content-center" id="shareTweetBtn" title="Share quote on Twitter" disabled>
+                            <i class="bi bi-twitter me-2"></i> Share
+                        </a>
+                    </div>
+                    
+                    <!-- Generate Random Quote Action Button -->
+                    <button class="btn btn-primary btn-generate d-flex align-items-center gap-2 py-2 px-4 shadow" id="generateQuoteBtn">
+                        <i class="bi bi-arrow-repeat spin-on-hover fs-5"></i>
+                        <span class="fw-semibold">Generate Quote</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Banner -->
+        <div class="card quick-info-banner border-0 shadow-sm rounded-4 mt-5 p-4 animate-slide-up">
+            <div class="row align-items-center justify-content-around text-center">
+                <div class="col-6 col-sm-3 border-end-sm mb-3 mb-sm-0">
+                    <h5 class="text-muted fw-normal text-uppercase small mb-1">Total Logs</h5>
+                    <p class="h3 fw-bold text-indigo mb-0" id="quickStatTotal">—</p>
+                </div>
+                <div class="col-6 col-sm-3 border-end-sm mb-3 mb-sm-0">
+                    <h5 class="text-muted fw-normal text-uppercase small mb-1">Unique Authors</h5>
+                    <p class="h3 fw-bold text-indigo mb-0" id="quickStatAuthors">—</p>
+                </div>
+                <div class="col-12 col-sm-4">
+                    <a href="{{ url_for('history') }}" class="btn btn-link text-indigo text-decoration-none d-inline-flex align-items-center gap-1 hover-arrow fw-medium">
+                        View database history
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

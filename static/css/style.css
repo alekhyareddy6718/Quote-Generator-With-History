@@ -1,0 +1,530 @@
+/* ----------------------------------------------------
+   AuraQuote Core Styling and Modern Design System
+------------------------------------------------------- */
+
+/* --- CSS Variables & Theme Definitions --- */
+:root {
+    --bg-primary: #F9FAFB;
+    --bg-card: #FFFFFF;
+    --bg-hover: #F3F4F6;
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --border-color: #E5E7EB;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --nav-border: rgba(229, 231, 235, 0.5);
+    
+    --indigo-primary: #4F46E5;
+    --indigo-secondary: #6366F1;
+    --indigo-hover: #4338CA;
+    --indigo-light: #EEF2FF;
+    
+    --success-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    --warning-gradient: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    --danger-gradient: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    --primary-gradient: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+    
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-premium: 0 10px 30px -10px rgba(79, 70, 229, 0.15);
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #0F172A;
+    --bg-card: #1E293B;
+    --bg-hover: #334155;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --border-color: #334155;
+    --nav-bg: rgba(15, 23, 42, 0.85);
+    --nav-border: rgba(51, 65, 85, 0.5);
+    
+    --indigo-primary: #6366F1;
+    --indigo-secondary: #818CF8;
+    --indigo-hover: #4F46E5;
+    --indigo-light: #202942;
+    
+    --success-gradient: linear-gradient(135deg, #34D399 0%, #059669 100%);
+    --warning-gradient: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
+    --danger-gradient: linear-gradient(135deg, #F87171 0%, #DC2626 100%);
+    --primary-gradient: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+    
+    --shadow-premium: 0 10px 30px -10px rgba(99, 102, 241, 0.25);
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Base Elements --- */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition: var(--transition-smooth);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+/* --- Utilities --- */
+.min-vh-75 {
+    min-height: 75vh;
+}
+.font-serif {
+    font-family: var(--font-serif);
+}
+.fs-7 {
+    font-size: 0.875rem !important;
+}
+.fs-8 {
+    font-size: 0.75rem !important;
+}
+.text-indigo {
+    color: var(--indigo-primary) !important;
+}
+.bg-indigo-light {
+    background-color: var(--indigo-light) !important;
+}
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+/* --- Typography Effects --- */
+.text-gradient-indigo {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+.fw-extrabold {
+    font-weight: 800;
+}
+
+/* --- Glassmorphic Navbar --- */
+.navbar {
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--nav-border);
+    transition: var(--transition-smooth);
+    padding: 1rem 0;
+}
+
+.brand-icon-wrapper {
+    background: var(--primary-gradient);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+}
+
+.brand-text {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.25rem;
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--indigo-primary);
+    background-color: var(--bg-hover);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--indigo-primary) !important;
+    background-color: var(--indigo-light);
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    background-color: var(--bg-hover);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+}
+
+.theme-toggle-btn:hover {
+    color: var(--indigo-primary);
+    border-color: var(--indigo-secondary);
+    transform: scale(1.05);
+}
+
+.btn-nav-action {
+    border-radius: 10px;
+    padding: 0.5rem 1.25rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+/* --- Universal Buttons --- */
+.btn-primary {
+    background-color: var(--indigo-primary);
+    border-color: var(--indigo-primary);
+    color: white;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--indigo-hover);
+    border-color: var(--indigo-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+.btn-outline-indigo {
+    color: var(--indigo-primary);
+    border-color: var(--indigo-primary);
+    background-color: transparent;
+    transition: var(--transition-smooth);
+}
+
+.btn-outline-indigo:hover {
+    color: white;
+    background-color: var(--indigo-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.25);
+}
+
+.btn-light {
+    background-color: var(--bg-hover);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+}
+.btn-light:hover {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-action-card {
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.btn-action-card:hover {
+    color: var(--indigo-primary);
+    border-color: var(--indigo-secondary);
+    background-color: var(--indigo-light);
+}
+
+.btn-action-card:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: transparent;
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+/* --- Premium Quote Card --- */
+.quote-display-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color) !important;
+    border-radius: 24px;
+    box-shadow: var(--shadow-premium) !important;
+    transition: var(--transition-smooth);
+}
+
+.quote-display-card:hover {
+    transform: translateY(-4px);
+}
+
+.quote-card-decor-top {
+    position: absolute;
+    top: -20px;
+    right: 40px;
+    font-size: 8rem;
+    color: var(--border-color);
+    opacity: 0.35;
+    font-family: var(--font-serif);
+    line-height: 1;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.min-h-350 {
+    min-height: 320px;
+}
+
+.badge-indigo {
+    background-color: var(--indigo-light);
+    color: var(--indigo-primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    border-radius: 8px;
+}
+
+.quote-blockquote {
+    position: relative;
+    z-index: 2;
+}
+
+.quote-text-content {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: var(--transition-smooth);
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    .quote-text-content {
+        font-size: 1.5rem;
+    }
+}
+
+.quote-author-name {
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+}
+
+.quote-author-name::before {
+    content: "— " !important;
+}
+
+/* --- Spinner Loader Overlay --- */
+.card-loader-overlay {
+    background-color: var(--bg-card);
+    opacity: 0.95;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+    transition: var(--transition-smooth);
+}
+
+.spinner-grow-custom {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+/* --- Banner & Dashboard Stat Cards --- */
+.quick-info-banner {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color) !important;
+    transition: var(--transition-smooth);
+}
+
+@media (min-width: 576px) {
+    .border-end-sm {
+        border-right: 1px solid var(--border-color);
+    }
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color) !important;
+    transition: var(--transition-smooth);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-premium) !important;
+}
+
+.stat-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.bg-primary-gradient { background: var(--primary-gradient); }
+.bg-success-gradient { background: var(--success-gradient); }
+.bg-warning-gradient { background: var(--warning-gradient); }
+.bg-danger-gradient { background: var(--danger-gradient); }
+
+.stat-card-decor {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--indigo-light);
+    opacity: 0.15;
+}
+
+/* --- Table Styles --- */
+.history-table {
+    border-collapse: separate;
+}
+
+.history-table tbody tr {
+    transition: var(--transition-smooth);
+}
+
+.history-table tbody tr:hover {
+    background-color: var(--bg-hover) !important;
+}
+
+.quote-table-cell {
+    display: flex;
+    align-items: flex-start;
+}
+
+.quote-table-icon {
+    font-size: 1.15rem;
+    opacity: 0.65;
+    margin-top: -2px;
+}
+
+.quote-text-val {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.text-secondary-dark {
+    color: var(--text-primary);
+    opacity: 0.85;
+}
+
+.btn-icon-delete {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.btn-icon-delete:hover {
+    color: #EF4444;
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* --- Custom Toast Styling --- */
+.toast {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    border-radius: 12px;
+}
+
+.toast .btn-close {
+    filter: invert(var(--text-primary) === #F8FAFC ? 1 : 0);
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-down {
+    animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.15s;
+    opacity: 0;
+}
+
+.animate-pulse {
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.spin-on-hover {
+    transition: var(--transition-smooth);
+}
+.btn-generate:hover .spin-on-hover {
+    transform: rotate(180deg);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    transition: var(--transition-smooth);
+}
+
+.footer-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.footer-link:hover {
+    color: var(--indigo-primary);
+}
+
+/* --- Pagination Customization --- */
+.pagination .page-link {
+    border-color: var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--indigo-primary);
+    border-color: var(--border-color);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--indigo-primary);
+    border-color: var(--indigo-primary);
+    color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    opacity: 0.5;
+}

@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Analytics | AuraQuote{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in py-4">
+    
+    <!-- Header introduction -->
+    <div class="mb-5">
+        <h1 class="h2 fw-bold text-gradient-indigo mb-1">Database Analytics</h1>
+        <p class="text-muted">Real-time indicators compiled directly from your SQLite database.</p>
+    </div>
+
+    <!-- 4-Card Statistics Grid with curated gradients and micro-hover interactions -->
+    <div class="row g-4 mb-5">
+        <!-- Card 1: Total Quotes -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card stat-card h-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="stat-icon-wrapper bg-primary-gradient text-white rounded-3 me-3 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-chat-quote"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted text-uppercase fs-8 fw-semibold mb-1 tracking-wider">Total Generated</h6>
+                        <h3 class="fw-bold mb-0 text-indigo">{{ stats.total_quotes }}</h3>
+                    </div>
+                </div>
+                <div class="stat-card-decor"></div>
+            </div>
+        </div>
+
+        <!-- Card 2: Unique Authors -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card stat-card h-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="stat-icon-wrapper bg-success-gradient text-white rounded-3 me-3 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted text-uppercase fs-8 fw-semibold mb-1 tracking-wider">Unique Authors</h6>
+                        <h3 class="fw-bold mb-0 text-success">{{ stats.unique_authors }}</h3>
+                    </div>
+                </div>
+                <div class="stat-card-decor"></div>
+            </div>
+        </div>
+
+        <!-- Card 3: Most Productive Author -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card stat-card h-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="stat-icon-wrapper bg-warning-gradient text-white rounded-3 me-3 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-trophy"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted text-uppercase fs-8 fw-semibold mb-1 tracking-wider">Top Creator</h6>
+                        <h3 class="fw-bold mb-0 fs-5 text-warning text-truncate" style="max-width: 150px;" title="{{ stats.most_frequent_author }}">
+                            {{ stats.most_frequent_author }}
+                        </h3>
+                    </div>
+                </div>
+                <div class="stat-card-decor"></div>
+            </div>
+        </div>
+
+        <!-- Card 4: Generated Today -->
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card stat-card h-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="stat-icon-wrapper bg-danger-gradient text-white rounded-3 me-3 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted text-uppercase fs-8 fw-semibold mb-1 tracking-wider">Added Today</h6>
+                        <h3 class="fw-bold mb-0 text-danger">{{ stats.quotes_today }}</h3>
+                    </div>
+                </div>
+                <div class="stat-card-decor"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Insights: Latest 5 Generated Quotes -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-transparent border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="h5 fw-bold text-secondary-dark mb-0">Recent Insights</h3>
+                        <p class="text-muted mb-0 small">The latest 5 records fetched from public APIs or fallback caches.</p>
+                    </div>
+                    <a href="{{ url_for('history') }}" class="btn btn-sm btn-outline-indigo rounded-pill px-3 fs-7">
+                        See All History <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="card-body p-4">
+                    {% if recent_quotes %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 history-table">
+                                <thead class="bg-light text-muted uppercase font-weight-bold fs-7">
+                                    <tr>
+                                        <th scope="col" style="width: 60%">Quote Snippet</th>
+                                        <th scope="col" style="width: 25%">Author</th>
+                                        <th scope="col" style="width: 15%">Date Logged</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for quote in recent_quotes %}
+                                        <tr>
+                                            <td>
+                                                <div class="quote-table-cell">
+                                                    <i class="bi bi-quote quote-table-icon me-1 text-indigo"></i>
+                                                    <span class="quote-text-val font-serif">{{ quote.quote }}</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="fw-semibold text-secondary-dark">{{ quote.author }}</span>
+                                            </td>
+                                            <td>
+                                                <span class="text-muted fs-7">{{ quote.created_at.split(' ')[0] }}</span>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else LockState %}
+                        <div class="text-center py-5 my-3">
+                            <i class="bi bi-journal-plus display-2 text-muted opacity-25 mb-3"></i>
+                            <h5 class="fw-bold text-secondary-dark">No metrics database trace found</h5>
+                            <p class="text-muted col-md-6 mx-auto small">Go back to the homepage and run the Quote generator to activate and track real-time dashboard data.</p>
+                            <a href="{{ url_for('index') }}" class="btn btn-primary px-4 py-2 mt-2 rounded-pill shadow-sm">
+                                Generate first quote
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

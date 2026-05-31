@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}History Archive | AuraQuote{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in py-4">
+    
+    <!-- Top Action bar with page headings -->
+    <div class="row align-items-center mb-4">
+        <div class="col-12 col-md-6 mb-3 mb-md-0">
+            <h1 class="h2 fw-bold text-gradient-indigo mb-1">Quote Archive</h1>
+            <p class="text-muted mb-0">Total of <span class="fw-bold text-indigo" id="historyTotalCount">{{ total_items }}</span> quote(s) archived in SQLite.</p>
+        </div>
+        <div class="col-12 col-md-6 text-md-end d-flex flex-wrap gap-2 justify-content-md-end">
+            <!-- Export CSV button -->
+            <a href="{{ url_for('export') }}" class="btn btn-outline-success d-inline-flex align-items-center gap-2 shadow-sm rounded-3">
+                <i class="bi bi-file-earmark-spreadsheet-fill"></i>
+                <span>Export CSV</span>
+            </a>
+            
+            <!-- Clear History button -->
+            {% if total_items > 0 %}
+                <button type="button" class="btn btn-outline-danger d-inline-flex align-items-center gap-2 shadow-sm rounded-3" data-bs-toggle="modal" data-bs-target="#confirmDeleteAllModal">
+                    <i class="bi bi-trash3-fill"></i>
+                    <span>Clear All History</span>
+                </button>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Search and Filters Panel -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-3">
+            <form action="{{ url_for('search') }}" method="GET" class="row g-2 align-items-center">
+                <div class="col-12 col-md-7 col-lg-8">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0 text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" name="q" class="form-control border-start-0 ps-0" placeholder="Search by author or quote text..." value="{{ search_query }}" required>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+                    <select name="by" class="form-select border-1">
+                        <option value="all" {% if search_by == 'all' %}selected{% endif %}>All Fields</option>
+                        <option value="author" {% if search_by == 'author' %}selected{% endif %}>Author Only</option>
+                        <option value="quote" {% if search_by == 'quote' %}selected{% endif %}>Quote text</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-2 col-lg-2 d-grid">
+                    <button type="submit" class="btn btn-primary d-flex align-items-center justify-content-center gap-1">
+                        <i class="bi bi-funnel"></i> Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Search Status indicators -->
+    {% if search_query %}
+        <div class="alert alert-light border d-flex justify-content-between align-items-center mb-4 p-3 rounded-4 shadow-sm">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-indigo-light text-indigo px-3 py-2 rounded-3 fs-7">
+                    <i class="bi bi-info-circle-fill me-1"></i> Search Active
+                </span>
+                <span class="text-muted">
+                    Found <strong>{{ total_items }}</strong> matches for "<em>{{ search_query }}</em>" in <strong>{{ search_by }}</strong>
+                </span>
+            </div>
+            <a href="{{ url_for('history') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                Clear Filters <i class="bi bi-x"></i>
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- Database History Table -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            {% if quotes %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 history-table">
+                        <thead class="bg-light text-muted uppercase font-weight-bold fs-7">
+                            <tr>
+                                <th scope="col" class="ps-4" style="width: 8%">ID</th>
+                                <th scope="col" style="width: 52%">Quote</th>
+                                <th scope="col" style="width: 20%">Author</th>
+                                <th scope="col" style="width: 12%">Timestamp</th>
+                                <th scope="col" class="pe-4 text-end" style="width: 8%">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for quote in quotes %}
+                                <tr>
+                                    <td class="ps-4 text-muted fw-semibold fs-7">#{{ quote.id }}</td>
+                                    <td>
+                                        <div class="quote-table-cell">
+                                            <i class="bi bi-quote quote-table-icon me-1 text-indigo"></i>
+                                            <span class="quote-text-val font-serif">{{ quote.quote }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="fw-semibold text-secondary-dark">{{ quote.author }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="text-muted fs-7 d-flex flex-column">
+                                            <span>{{ quote.created_at.split(' ')[0] }}</span>
+                                            <span class="fs-8 opacity-75">{{ quote.created_at.split(' ')[1] }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="pe-4 text-end">
+                                        <!-- Individual Deletion Trigger -->
+                                        <button type="button" class="btn btn-icon-delete" data-bs-toggle="modal" data-bs-target="#deleteItemModal" data-quote-id="{{ quote.id }}" data-quote-text="{{ quote.quote[:50] }}..." title="Delete quote from archive">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <!-- Premium Empty State design -->
+                <div class="text-center py-5 my-5">
+                    <div class="empty-state-icon-wrapper mb-4">
+                        <i class="bi bi-journal-x display-1 text-muted opacity-50"></i>
+                    </div>
+                    <h3 class="fw-bold h4">No archived quotes found</h3>
+                    {% if search_query %}
+                        <p class="text-muted col-md-6 mx-auto">No quote matched your filter parameters. Try checking your spelling or adjusting filter settings.</p>
+                        <a href="{{ url_for('history') }}" class="btn btn-outline-indigo px-4 py-2 mt-2 rounded-pill">
+                            Reset Search Filters
+                        </a>
+                    {% else %}
+                        <p class="text-muted col-md-6 mx-auto">Your database is completely empty. Run the quote generator from the home page to archive random quotes.</p>
+                        <a href="{{ url_for('index') }}" class="btn btn-primary px-4 py-2 mt-2 rounded-pill shadow-sm">
+                            Generate Quotes Now
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Pagination block -->
+    {% if total_pages > 1 %}
+        <nav class="mt-4" aria-label="Quote history pagination">
+            <ul class="pagination justify-content-center gap-1">
+                <!-- Previous Page link -->
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    {% if search_query %}
+                        <a class="page-link shadow-none" href="{{ url_for('search', q=search_query, by=search_by, page=page-1) }}" aria-label="Previous">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    {% else %}
+                        <a class="page-link shadow-none" href="{{ url_for('history', page=page-1) }}" aria-label="Previous">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    {% endif %}
+                </li>
+
+                <!-- Page number items -->
+                {% for p in range(1, total_pages + 1) %}
+                    <li class="page-item {% if page == p %}active{% endif %}">
+                        {% if search_query %}
+                            <a class="page-link shadow-none" href="{{ url_for('search', q=search_query, by=search_by, page=p) }}">{{ p }}</a>
+                        {% else %}
+                            <a class="page-link shadow-none" href="{{ url_for('history', page=p) }}">{{ p }}</a>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+
+                <!-- Next Page link -->
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    {% if search_query %}
+                        <a class="page-link shadow-none" href="{{ url_for('search', q=search_query, by=search_by, page=page+1) }}" aria-label="Next">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    {% else %}
+                        <a class="page-link shadow-none" href="{{ url_for('history', page=page+1) }}" aria-label="Next">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    {% endif %}
+                </li>
+            </ul>
+        </nav>
+    {% endif %}
+
+</div>
+
+<!-- Modal: Confirm Delete All -->
+<div class="modal fade" id="confirmDeleteAllModal" tabindex="-1" aria-labelledby="confirmDeleteAllModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-danger" id="confirmDeleteAllModalLabel">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i> Wipe Archive
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-3">
+                <p class="mb-0">Are you absolutely sure you want to delete the **entire history** of quotes? This will permanently flush all archived entries from your SQLite database. **This action cannot be undone.**</p>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <form action="{{ url_for('delete_all') }}" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 shadow-sm">Yes, Clear All</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Confirm Delete Individual Item -->
+<div class="modal fade" id="deleteItemModal" tabindex="-1" aria-labelledby="deleteItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-secondary-dark" id="deleteItemModalLabel">
+                    Confirm Deletion
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-3">
+                <p>Are you sure you want to remove this quote from your records?</p>
+                <div class="p-3 bg-light rounded-3 font-serif border-start border-primary border-4 text-muted fs-7 italic" id="deleteModalQuoteSnippet">
+                    "Quote preview text goes here..."
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteItemForm" action="" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 shadow-sm">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
